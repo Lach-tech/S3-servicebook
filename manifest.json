@@ -1,0 +1,12 @@
+{
+  "name": "S3 ServiceBook",
+  "short_name": "S3 ServiceBook",
+  "description": "Cyfrowa książka serwisowa Audi S3",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "pl"
+}
