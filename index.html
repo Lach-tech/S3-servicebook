@@ -419,18 +419,5 @@
 </script>
 
 <script src="backup.js"></script>
-<script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then(async registrations => {
-      if (registrations.length > 0) {
-        for (const registration of registrations) {
-          await registration.unregister();
-        }
-
-        location.reload();
-      }
-    });
-  }
-</script>
 
 </body>
