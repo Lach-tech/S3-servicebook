@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>S3 ServiceBook</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px;
+      background: #101827;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .container { max-width: 650px; margin: auto; }
+    .label { color: #94a3b8; font-size: 13px; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 19px; margin-top: 30px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .mileage { font-size: 34px; font-weight: 700; margin: 8px 0; }
+    .status { color: #86efac; font-size: 13px; }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: #082f49;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="label">DIGITAL SERVICE BOOK</p>
+    <h1>S3 ServiceBook</h1>
+    <p class="label">Audi S3 8Y Limousine · 2.0 TFSI quattro</p>
+
+    <section class="card">
+      <p class="label">OSTATNI POTWIERDZONY PRZEBIEG</p>
+      <div class="mileage">94 673 km</div>
+      <p class="status">Ostatni wpis: 23.06.2026</p>
+    </section>
+
+    <h2>Twój samochód</h2>
+    <section class="card">
+      <p>Model: Audi S3 8Y Limousine</p>
+      <p>Silnik: 2.0 TFSI</p>
+      <p>Napęd: quattro</p>
+      <p>Rok: 2021</p>
+    </section>
+
+    <h2>Historia serwisowa</h2>
+    <section class="card">
+      <p>Ostatnia wymiana oleju silnikowego</p>
+      <strong>23.06.2026 · 94 673 km</strong>
+    </section>
+
+    <button onclick="alert('Wkrótce dodamy formularz wpisu serwisowego.')">
+      + Dodaj wpis serwisowy
+    </button>
+  </main>
+</body>
+</html>
