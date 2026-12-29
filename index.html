@@ -3,75 +3,265 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
   <title>S3 ServiceBook</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 18px;
+      padding: 20px 15px 40px;
       background: #101827;
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    .container { max-width: 650px; margin: auto; }
-    .label { color: #94a3b8; font-size: 13px; }
-    h1 { font-size: 28px; margin-bottom: 6px; }
-    h2 { font-size: 19px; margin-top: 30px; }
+    main { max-width: 650px; margin: auto; }
+    h1 { font-size: 27px; margin-bottom: 5px; }
+    h2 { font-size: 19px; margin: 26px 0 12px; }
+    .muted { color: #94a3b8; font-size: 13px; }
     .card {
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 16px;
+      border-radius: 15px;
+      padding: 17px;
+      margin-top: 13px;
     }
-    .mileage { font-size: 34px; font-weight: 700; margin: 8px 0; }
-    .status { color: #86efac; font-size: 13px; }
-    button {
+    .mileage { font-size: 31px; font-weight: 700; margin: 8px 0; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 14px 0 6px;
+    }
+    input, select, textarea {
       width: 100%;
-      padding: 14px;
+      padding: 12px;
+      border: 1px solid #475569;
+      border-radius: 9px;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    button {
       border: 0;
-      border-radius: 12px;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .primary {
+      width: 100%;
       background: #38bdf8;
       color: #082f49;
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 12px;
+      margin-top: 18px;
     }
+    .delete {
+      background: #7f1d1d;
+      color: white;
+      margin-top: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+    }
+    .entry { border-bottom: 1px solid #334155; padding: 14px 0; }
+    .entry:last-child { border-bottom: 0; }
+    .entry strong { display: block; margin-bottom: 5px; }
+    .empty { color: #94a3b8; font-size: 14px; }
+    #message { margin-top: 12px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <p class="label">DIGITAL SERVICE BOOK</p>
-    <h1>S3 ServiceBook</h1>
-    <p class="label">Audi S3 8Y Limousine · 2.0 TFSI quattro</p>
+<main>
+  <p class="muted">DIGITAL SERVICE BOOK</p>
+  <h1>S3 ServiceBook</h1>
+  <p class="muted">Audi S3 8Y Limousine · 2.0 TFSI quattro</p>
 
-    <section class="card">
-      <p class="label">OSTATNI POTWIERDZONY PRZEBIEG</p>
-      <div class="mileage">94 673 km</div>
-      <p class="status">Ostatni wpis: 23.06.2026</p>
-    </section>
+  <section class="card">
+    <p class="muted">SZACOWANY AKTUALNY PRZEBIEG</p>
+    <div class="mileage">98 000 km</div>
+    <p class="muted">Wartość orientacyjna – do potwierdzenia.</p>
+    <p class="muted">Ostatni potwierdzony wpis: 94 673 km · 23.06.2026</p>
+  </section>
 
-    <h2>Twój samochód</h2>
-    <section class="card">
-      <p>Model: Audi S3 8Y Limousine</p>
-      <p>Silnik: 2.0 TFSI</p>
-      <p>Napęd: quattro</p>
-      <p>Rok: 2021</p>
-    </section>
+  <h2>Dodaj wpis serwisowy</h2>
+  <section class="card">
+    <form id="serviceForm">
+      <label for="date">Data wykonania</label>
+      <input id="date" type="date" required>
 
-    <h2>Historia serwisowa</h2>
-    <section class="card">
-      <p>Ostatnia wymiana oleju silnikowego</p>
-      <strong>23.06.2026 · 94 673 km</strong>
-    </section>
+      <label for="mileage">Przebieg (km)</label>
+      <input id="mileage" type="number" min="0"
+        placeholder="Np. 98000" required>
 
-    <button onclick="alert('Wkrótce dodamy formularz wpisu serwisowego.')">
-      + Dodaj wpis serwisowy
-    </button>
-  </main>
+      <label for="category">Rodzaj czynności</label>
+      <select id="category" required>
+        <option value="">Wybierz czynność</option>
+        <option>Olej silnikowy i filtr</option>
+        <option>Inspekcja okresowa</option>
+        <option>Olej skrzyni DSG / S tronic</option>
+        <option>Olej sprzęgła quattro</option>
+        <option>Płyn hamulcowy</option>
+        <option>Świece zapłonowe</option>
+        <option>Filtr powietrza</option>
+        <option>Filtr kabinowy</option>
+        <option>Układ hamulcowy</option>
+        <option>Opony i geometria</option>
+        <option>Układ chłodzenia</option>
+        <option>Diagnostyka</option>
+        <option>Inne</option>
+      </select>
 
-  <script src="app.js"></script>
+      <label for="description">Szczegóły / specyfikacja</label>
+      <input id="description" type="text"
+        placeholder="Np. 5W-30, VW 504 00">
+
+      <label for="producer">Producent / marka</label>
+      <input id="producer" type="text"
+        placeholder="Np. Ravenol, Mann, Bosch">
+
+      <label for="workshop">Warsztat / wykonawca</label>
+      <input id="workshop" type="text"
+        placeholder="Nazwa warsztatu lub własny zakres">
+
+      <label for="cost">Koszt (PLN)</label>
+      <input id="cost" type="number" min="0" step="0.01"
+        placeholder="Opcjonalnie">
+
+      <label for="notes">Uwagi</label>
+      <textarea id="notes"
+        placeholder="Dodatkowe informacje, części, zalecenia..."></textarea>
+
+      <button class="primary" type="submit">Zapisz wpis serwisowy</button>
+      <div id="message" role="status"></div>
+    </form>
+  </section>
+
+  <h2>Historia serwisowa</h2>
+  <section class="card">
+    <div id="history" class="empty">Ładowanie historii...</div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+  const form = document.getElementById("serviceForm");
+  const historyBox = document.getElementById("history");
+  const message = document.getElementById("message");
+
+  function addText(parent, tag, value, className) {
+    const element = document.createElement(tag);
+    element.textContent = value || "";
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function showMessage(text, error = false) {
+    message.textContent = text;
+    message.style.color = error ? "#fca5a5" : "#86efac";
+  }
+
+  function setToday() {
+    const now = new Date();
+    const localDate = new Date(
+      now.getTime() - now.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+    document.getElementById("date").value = localDate;
+  }
+
+  async function loadHistory() {
+    try {
+      const entries = await S3DB.getAll();
+      historyBox.replaceChildren();
+
+      entries.sort((a, b) => {
+        return b.date.localeCompare(a.date) || b.id - a.id;
+      });
+
+      if (!entries.length) {
+        addText(historyBox, "p",
+          "Nie masz jeszcze zapisanych wpisów. Dodaj pierwszy serwis.",
+          "empty");
+        return;
+      }
+
+      entries.forEach(entry => {
+        const item = document.createElement("div");
+        item.className = "entry";
+
+        addText(item, "strong", entry.category);
+        addText(item, "div",
+          `${entry.date} · ${Number(entry.mileage).toLocaleString("pl-PL")} km`);
+
+        if (entry.description)
+          addText(item, "div", entry.description, "muted");
+
+        if (entry.producer)
+          addText(item, "div", "Producent: " + entry.producer, "muted");
+
+        if (entry.workshop)
+          addText(item, "div", "Warsztat: " + entry.workshop, "muted");
+
+        if (entry.cost !== "")
+          addText(item, "div", "Koszt: " + entry.cost + " PLN", "muted");
+
+        if (entry.notes)
+          addText(item, "p", entry.notes);
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "delete";
+        removeButton.textContent = "Usuń wpis";
+        removeButton.addEventListener("click", async () => {
+          if (confirm("Czy na pewno usunąć ten wpis?")) {
+            await S3DB.remove(entry.id);
+            await loadHistory();
+          }
+        });
+
+        item.appendChild(removeButton);
+        historyBox.appendChild(item);
+      });
+    } catch (error) {
+      historyBox.textContent = "Nie udało się odczytać historii.";
+      console.error(error);
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const entry = {
+      date: document.getElementById("date").value,
+      mileage: Number(document.getElementById("mileage").value),
+      category: document.getElementById("category").value,
+      description: document.getElementById("description").value.trim(),
+      producer: document.getElementById("producer").value.trim(),
+      workshop: document.getElementById("workshop").value.trim(),
+      cost: document.getElementById("cost").value,
+      notes: document.getElementById("notes").value.trim()
+    };
+
+    if (!entry.date || !entry.category ||
+        !Number.isFinite(entry.mileage) || entry.mileage < 0) {
+      showMessage("Sprawdź datę, rodzaj czynności i przebieg.", true);
+      return;
+    }
+
+    try {
+      await S3DB.add(entry);
+      form.reset();
+      setToday();
+      showMessage("Wpis został zapisany na tym urządzeniu.");
+      await loadHistory();
+    } catch (error) {
+      showMessage("Nie udało się zapisać wpisu.", true);
+      console.error(error);
+    }
+  });
+
+  setToday();
+  loadHistory();
+</script>
 </body>
 </html>
