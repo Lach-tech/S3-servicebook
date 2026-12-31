@@ -144,28 +144,100 @@
       margin-top: 12px;
       font-size: 14px;
     }
+  
+    /* Dark Premium layout */
+    body { padding: 18px 15px 104px; background: #0b1220; }
+    main { max-width: 720px; }
+    .app-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+    .app-header h1 { margin:0; font-size:25px; letter-spacing:-.5px; }
+    .app-header .muted { margin:0 0 5px; }
+    .icon-button { width:42px; height:42px; padding:0; border:1px solid #334155; border-radius:13px; background:#1e293b; color:#e2e8f0; font-size:20px; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .hero-card { position:relative; overflow:hidden; min-height:205px; padding:22px; border:1px solid #334155; border-radius:20px; background:linear-gradient(135deg,#26364b 0%,#172337 55%,#111827 100%); }
+    .hero-card:after { content:""; position:absolute; width:230px; height:230px; right:-85px; top:-95px; border-radius:50%; border:1px solid rgba(226,232,240,.12); box-shadow:0 0 0 24px rgba(226,232,240,.025),0 0 0 48px rgba(226,232,240,.02); }
+    .eyebrow { color:#94a3b8; font-size:11px; letter-spacing:1.3px; font-weight:700; }
+    .hero-card h2 { margin:8px 0 4px; font-size:22px; }
+    .hero-mileage { margin:8px 0 0; font-size:32px; font-weight:750; letter-spacing:-1px; }
+    .summary-card { margin-top:13px; padding:18px; border:1px solid #334155; border-radius:16px; background:#172337; }
+    .summary-card h3 { margin:0 0 9px; font-size:16px; }
+    .summary-card p { margin:0; }
+    .text-link { display:inline-block; margin-top:12px; color:#f87171; font-size:13px; font-weight:700; text-decoration:none; }
+    .section-title { margin:23px 0 10px; font-size:17px; }
+    .plan-group { padding:17px; margin-top:12px; border:1px solid #334155; border-radius:16px; background:#172337; }
+    .plan-group h3 { margin:0 0 6px; font-size:16px; }
+    .plan-group p { margin:0; color:#94a3b8; font-size:13px; line-height:1.5; }
+    .bottom-nav { position:fixed; z-index:20; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #334155; background:rgba(11,18,32,.97); backdrop-filter:blur(16px); }
+    .nav-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:54px; padding:5px 2px; border-radius:12px; background:transparent; color:#94a3b8; font-size:11px; font-weight:600; }
+    .nav-button .nav-icon { font-size:19px; line-height:1; }
+    .nav-button.active { background:#1e293b; color:#f8fafc; }
+    .screen .card { margin-top:12px; }
+    #history .entry { border-color:#334155; }
+    @media (min-width:600px) { .bottom-nav { left:50%; right:auto; width:min(720px,100%); transform:translateX(-50%); border:1px solid #334155; border-bottom:0; border-radius:18px 18px 0 0; } }
+
   </style>
 </head>
 
 <body>
 <main>
 
-  <p class="muted">DIGITAL SERVICE BOOK</p>
+  <header class="app-header">
+    <div>
+      <p class="muted">DIGITAL SERVICE BOOK</p>
+      <h1>S3 ServiceBook</h1>
+    </div>
+    <button class="icon-button" id="settingsButton" type="button" aria-label="Ustawienia">⚙</button>
+  </header>
 
-  <h1>S3 ServiceBook</h1>
+  <section id="screen-start" class="screen active">
+    <div class="hero-card">
+      <div class="eyebrow">AUDI S3 8Y LIMOUSINE</div>
+      <h2>Twoje Audi. Pełna historia.</h2>
+      <p class="muted">2.0 TFSI quattro</p>
+      <div class="eyebrow" style="margin-top:24px">OSTATNI ZNANY PRZEBIEG</div>
+      <div class="hero-mileage" id="dashboardMileage">— km</div>
+    </div>
 
-  <p class="muted">
-    Audi S3 8Y Limousine · 2.0 TFSI quattro
-  </p>
+    <h2 class="section-title">Serwis</h2>
+    <section class="summary-card">
+      <h3>Najbliższa czynność</h3>
+      <p class="muted" id="nextServiceSummary">Plan serwisowy zostanie uzupełniony po opracowaniu wymagań Audi i profilaktyki.</p>
+      <a class="text-link" href="#" data-open-screen="plan">PEŁNY PLAN →</a>
+    </section>
 
-  <section class="card">
-    <p class="muted">DANE POJAZDU</p>
-    <p class="muted">
-      Prywatne dane samochodu będą przechowywane lokalnie na tym urządzeniu.
-    </p>
+    <section class="summary-card">
+      <h3>Ostatni wpis</h3>
+      <p class="muted" id="lastEntrySummary">Brak zapisanych wpisów.</p>
+      <a class="text-link" href="#" data-open-screen="history">Otwórz historię →</a>
+    </section>
   </section>
 
-  <h2>Dodaj wpis serwisowy</h2>
+  <section id="screen-plan" class="screen">
+    <h2>Plan serwisowy</h2>
+    <p class="muted">Harmonogram będzie oparty na dokumentacji Audi oraz osobno zatwierdzonych zaleceniach profilaktycznych.</p>
+    <div class="plan-group">
+      <h3>Wymagania Audi</h3>
+      <p>Fabryczne czynności i interwały dla konkretnego samochodu. Wartości zostaną dodane po weryfikacji dokumentacji.</p>
+    </div>
+    <div class="plan-group">
+      <h3>Profilaktyka</h3>
+      <p>Dodatkowe zalecenia eksploatacyjne, wyraźnie oddzielone od wymagań producenta.</p>
+    </div>
+    <div class="plan-group">
+      <h3>Stan techniczny</h3>
+      <p>Czynności wynikające z kontroli i rzeczywistego stanu podzespołów, bez narzucania sztywnych terminów.</p>
+    </div>
+  </section>
+
+  <section id="screen-history" class="screen">
+    <h2>Historia serwisowa</h2>
+    <section class="card">
+      <div id="history" class="empty">Ładowanie historii...</div>
+    </section>
+  </section>
+
+  <section id="screen-add" class="screen">
+    <h2>Dodaj wpis serwisowy</h2>
 
   <section class="card">
 
@@ -246,19 +318,69 @@
     </form>
   </section>
 
-  <h2>Historia serwisowa</h2>
-
-  <section class="card">
-    <div id="history" class="empty">
-      Ładowanie historii...
-    </div>
   </section>
+
+  <section id="screen-settings" class="screen">
+    <h2>Ustawienia</h2>
+    <section class="summary-card">
+      <h3>Dane samochodu</h3>
+      <p class="muted">Prywatne dane pojazdu będą przechowywane lokalnie na tym urządzeniu.</p>
+    </section>
+    <section class="summary-card">
+      <h3>Informacje</h3>
+      <p class="muted">S3 ServiceBook działa lokalnie i obsługuje pracę offline.</p>
+    </section>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Nawigacja główna">
+    <button class="nav-button active" type="button" data-screen="start"><span class="nav-icon">⌂</span>Start</button>
+    <button class="nav-button" type="button" data-screen="plan"><span class="nav-icon">◷</span>Plan</button>
+    <button class="nav-button" type="button" data-screen="history"><span class="nav-icon">↺</span>Historia</button>
+    <button class="nav-button" type="button" data-screen="add"><span class="nav-icon">＋</span>Dodaj</button>
+  </nav>
 
 </main>
 
 <script src="app.js"></script>
 
 <script>
+  const screenNames = ["start", "plan", "history", "add", "settings"];
+  function openScreen(name) {
+    screenNames.forEach(screen => {
+      const element = document.getElementById("screen-" + screen);
+      if (element) element.classList.toggle("active", screen === name);
+    });
+    document.querySelectorAll(".nav-button").forEach(button => {
+      button.classList.toggle("active", button.dataset.screen === name);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.addEventListener("click", () => openScreen(button.dataset.screen));
+  });
+  document.querySelectorAll("[data-open-screen]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      openScreen(link.dataset.openScreen);
+    });
+  });
+  document.getElementById("settingsButton").addEventListener("click", () => openScreen("settings"));
+
+  async function loadDashboard() {
+    try {
+      const entries = await S3DB.getAll();
+      if (!entries.length) return;
+      const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || b.id-a.id);
+      const latestMileage = sorted.reduce((best, item) => Number(item.mileage) > best ? Number(item.mileage) : best, 0);
+      document.getElementById("dashboardMileage").textContent = latestMileage.toLocaleString("pl-PL") + " km";
+      const last = sorted[0];
+      document.getElementById("lastEntrySummary").textContent =
+        last.category + " · " + last.date + " · " + Number(last.mileage).toLocaleString("pl-PL") + " km";
+    } catch (error) {
+      console.error("Nie udało się odczytać podsumowania:", error);
+    }
+  }
+
   const form = document.getElementById("serviceForm");
   const historyBox = document.getElementById("history");
   const message = document.getElementById("message");
@@ -400,6 +522,7 @@
       showMessage("Wpis został zapisany na tym urządzeniu.");
 
       await loadHistory();
+      await loadDashboard();
 
     } catch (error) {
       showMessage("Nie udało się zapisać wpisu.", true);
@@ -409,6 +532,7 @@
 
   setToday();
   loadHistory();
+  loadDashboard();
 </script>
 
 <script src="backup.js"></script>
@@ -425,5 +549,15 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+</script>
+<script>
+  // Panel kopii zapasowych jest tworzony przez dotychczasowy backup.js.
+  // Przenosimy go do Ustawień bez zmiany mechanizmu importu/eksportu.
+  const backupPanel = document.getElementById("backupStatus");
+  if (backupPanel) {
+    const section = backupPanel.closest("section");
+    const settings = document.getElementById("screen-settings");
+    if (section && settings) settings.appendChild(section);
+  }
 </script>
 </body>
