@@ -87,9 +87,7 @@
     return [
       entry.date,
       Number(entry.mileage),
-      canonicalCategory(entry.category),
-      String(entry.description || "").trim().toLocaleLowerCase("pl-PL"),
-      String(entry.notes || "").trim().toLocaleLowerCase("pl-PL")
+      canonicalCategory(entry.category)
     ].join("|");
   }
 
