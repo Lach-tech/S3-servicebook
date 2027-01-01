@@ -53,7 +53,7 @@
     } catch(e) { console.error("S3 ServiceBook: nie udało się obliczyć terminów",e); }
   }
   window.S3ServicePlan = { refresh, getUpcoming: async () => (await tracked()).filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)) };
-  const observer=new MutationObserver(()=>{ if(box.querySelector(".plan-item")) refresh(); });
-  observer.observe(box,{childList:true});
+  window.addEventListener("s3-plan-rendered", refresh);
+  window.addEventListener("s3-history-updated", refresh);
   refresh();
 })();
