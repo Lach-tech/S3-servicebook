@@ -5,19 +5,40 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .history-import-tools { margin-bottom:15px; padding-bottom:14px; border-bottom:1px solid #334155; }
-    .history-import-button { width:100%; margin:0; background:#334155; color:#f8fafc; }
-    .history-import-status { margin:9px 0 0; color:#94a3b8; font-size:13px; }
+    .history-import-tools {
+      display:flex; flex-direction:column; gap:12px;
+      padding:17px; margin:0 0 16px;
+      border:1px solid #334155; border-radius:16px;
+      background:#172337;
+    }
+    .history-import-heading { margin:0; color:#f8fafc; font-size:16px; line-height:1.35; font-weight:650; }
+    .history-import-description { margin:-5px 0 2px; color:#94a3b8; font-size:13px; line-height:1.5; }
+    .history-import-button, .history-file-button {
+      display:flex; align-items:center; justify-content:center;
+      width:100%; min-height:46px; margin:0; padding:12px 14px;
+      border:1px solid #475569; border-radius:11px;
+      background:#26364b; color:#f8fafc; text-align:center;
+    }
+    .history-file-button { background:#0f172a; border-style:dashed; color:#cbd5e1; }
+    .history-import-status { margin:0; color:#94a3b8; font-size:13px; line-height:1.5; }
   `;
   document.head.appendChild(style);
 
   const tools = document.createElement("div");
   tools.className = "history-import-tools";
 
+  const heading = document.createElement("h3");
+  heading.className = "history-import-heading";
+  heading.textContent = "Uzupełnij historię z pliku";
+
+  const description = document.createElement("p");
+  description.className = "history-import-description";
+  description.textContent = "Dopisz brakujące wpisy bez usuwania obecnej historii.";
+
   const button = document.createElement("button");
   button.type = "button";
   button.className = "history-import-button";
-  button.textContent = "Uzupełnij historię z pliku";
+  button.textContent = "Wybierz plik";
 
   const input = document.createElement("input");
   input.type = "file";
@@ -28,9 +49,9 @@
   const status = document.createElement("p");
   status.className = "history-import-status";
   status.setAttribute("role", "status");
-  status.textContent = "Import dopisuje brakujące wpisy i nie usuwa istniejącej historii.";
+  status.textContent = "Obsługiwany format: plik JSON uzupełnienia historii.";
 
-  tools.append(button, input, status);
+  tools.append(heading, description, button, input, status);
   historyBox.parentNode.insertBefore(tools, historyBox);
 
   function setStatus(message, error = false) {
@@ -55,6 +76,8 @@
       entry.date,
       Number(entry.mileage),
       canonicalCategory(entry.category)
+      String(entry.description || "").trim().toLocaleLowerCase("pl-PL"),
+      String(entry.notes || "").trim().toLocaleLowerCase("pl-PL")
     ].join("|");
   }
 
