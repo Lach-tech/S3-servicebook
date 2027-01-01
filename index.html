@@ -399,6 +399,7 @@
   async function loadDashboard() {
     try {
       const entries = await S3DB.getAll();
+      if (window.S3ServicePlan) await window.S3ServicePlan.refresh();
       const action = document.getElementById("dashboardMileage");
       const details = document.getElementById("dashboardServiceDetails");
       if (!entries.length) {
