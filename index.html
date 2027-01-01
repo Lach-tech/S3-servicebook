@@ -174,6 +174,41 @@
     #history .entry { border-color:#334155; }
     @media (min-width:600px) { .bottom-nav { left:50%; right:auto; width:min(720px,100%); transform:translateX(-50%); border:1px solid #334155; border-bottom:0; border-radius:18px 18px 0 0; } }
 
+    /* Spójny system typografii */
+    :root {
+      --font-xs: 11px;
+      --font-sm: 13px;
+      --font-base: 15px;
+      --font-md: 16px;
+      --font-lg: 20px;
+      --font-xl: 25px;
+    }
+    body {
+      font-size: var(--font-base);
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+    h1, h2, h3, p { line-height: 1.35; }
+    h1 { font-size: var(--font-xl); font-weight: 700; letter-spacing: -.5px; }
+    h2 { font-size: var(--font-lg); font-weight: 700; letter-spacing: -.2px; }
+    .app-header h1 { font-size: var(--font-xl); }
+    .screen > h2 { margin: 4px 0 16px; }
+    .hero-card h2 { font-size: 22px; line-height: 1.25; }
+    .section-title { font-size: 18px; line-height: 1.3; }
+    .summary-card h3, .plan-group h3 { font-size: var(--font-md); line-height: 1.35; font-weight: 650; }
+    p { font-size: var(--font-base); }
+    .muted, .plan-group p { font-size: var(--font-sm); line-height: 1.5; }
+    .eyebrow { font-size: var(--font-xs); line-height: 1.4; letter-spacing: 1.15px; font-weight: 700; }
+    label { font-size: var(--font-sm); line-height: 1.4; font-weight: 600; }
+    input, select, textarea { font-size: 16px; line-height: 1.4; }
+    button { font-size: var(--font-base); line-height: 1.35; font-weight: 650; }
+    .nav-button { font-size: var(--font-sm); line-height: 1.3; font-weight: 650; letter-spacing: 0; }
+    .text-link { font-size: var(--font-sm); line-height: 1.4; font-weight: 650; letter-spacing: 0; }
+    .entry { font-size: 14px; line-height: 1.5; }
+    .entry strong { font-size: var(--font-base); line-height: 1.35; font-weight: 650; }
+    .empty, #message, .delete { font-size: var(--font-sm); line-height: 1.45; }
+    .hero-mileage { line-height: 1.15; }
+
   </style>
 </head>
 
@@ -201,7 +236,7 @@
     <section class="summary-card">
       <h3>Najbliższa czynność</h3>
       <p class="muted" id="nextServiceSummary">Plan serwisowy zostanie uzupełniony po opracowaniu wymagań Audi i profilaktyki.</p>
-      <a class="text-link" href="#" data-open-screen="plan">PEŁNY PLAN →</a>
+      <a class="text-link" href="#" data-open-screen="plan">Pełny plan →</a>
     </section>
 
     <section class="summary-card">
