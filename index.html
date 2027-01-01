@@ -210,6 +210,13 @@
     .hero-mileage { line-height: 1.15; }
     .hero-service-details { margin-top:7px; color:#cbd5e1; font-size:13px; line-height:1.5; }
     #dashboardMileage { font-size:20px; letter-spacing:-.2px; }
+    .upcoming-list { margin:0; padding-left:21px; }
+    .upcoming-item { padding:0 0 13px 2px; margin:0 0 12px; border-bottom:1px solid #334155; }
+    .upcoming-item:last-child { margin-bottom:0; }
+    .upcoming-item strong { display:block; margin-bottom:5px; color:#f8fafc; font-size:15px; }
+    .upcoming-detail { color:#aab8ca; font-size:13px; line-height:1.55; }
+    .upcoming-detail.overdue { color:#fbbf24; font-weight:700; }
+    .upcoming-note { margin-top:12px; color:#94a3b8; font-size:12px; line-height:1.45; }
 
   </style>
 </head>
@@ -413,20 +420,41 @@
       if (window.S3ServicePlan) {
         const upcoming = await window.S3ServicePlan.getUpcoming();
         const summary = document.getElementById("nextServiceSummary");
-        summary.style.whiteSpace = "pre-line";
+        summary.replaceChildren();
         if (!upcoming.length) {
           summary.textContent = "Brak danych do wyznaczenia kolejnych terminów. Sprawdź, czy plan i historia są uzupełnione.";
         } else {
-          summary.textContent = upcoming.slice(0, 4).map((item, index) => {
-            const parts = [];
-            if (item.dueDate) {
-              const overdue = item.dueDate < new Date().toISOString().slice(0, 10);
-              parts.push((overdue ? "PO TERMINIE · " : "Termin · ") +
-                new Date(item.dueDate + "T12:00:00").toLocaleDateString("pl-PL"));
-            }
-            if (item.dueKm) parts.push("próg " + item.dueKm.toLocaleString("pl-PL") + " km");
-            return (index + 1) + ". " + item.name + "\\n" + parts.join(" · ");
-          }).join("\\n\\n") + "\\n\\nPrzebieg nie jest automatycznie monitorowany.";
+          const list = document.createElement("ul");
+          list.className = "upcoming-list";
+          upcoming.slice(0, 4).forEach(item => {
+            const entry = document.createElement("li");
+            entry.className = "upcoming-item";
+            const name = document.createElement("strong");
+            name.textContent = item.name;
+            entry.appendChild(name);
+
+            const dateLine = document.createElement("div");
+            dateLine.className = "upcoming-detail";
+            const overdue = item.dueDate && item.dueDate < new Date().toISOString().slice(0, 10);
+            dateLine.textContent = "Termin: " + (item.dueDate
+              ? new Date(item.dueDate + "T12:00:00").toLocaleDateString("pl-PL") + (overdue ? " · PO TERMINIE" : "")
+              : "—");
+            if (overdue) dateLine.classList.add("overdue");
+
+            const kmLine = document.createElement("div");
+            kmLine.className = "upcoming-detail";
+            kmLine.textContent = "Próg: " + (item.dueKm
+              ? item.dueKm.toLocaleString("pl-PL") + " km"
+              : "—");
+
+            entry.append(dateLine, kmLine);
+            list.appendChild(entry);
+          });
+          summary.appendChild(list);
+          const note = document.createElement("div");
+          note.className = "upcoming-note";
+          note.textContent = "Przebieg nie jest automatycznie monitorowany.";
+          summary.appendChild(note);
         }
       }
       const date = new Date(last.date + "T12:00:00").toLocaleDateString("pl-PL");
