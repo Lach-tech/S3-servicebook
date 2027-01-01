@@ -168,8 +168,7 @@
     .plan-group h3 { margin:0 0 6px; font-size:16px; }
     .plan-group p { margin:0; color:#94a3b8; font-size:13px; line-height:1.5; }
     .bottom-nav { position:fixed; z-index:20; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #334155; background:rgba(11,18,32,.97); backdrop-filter:blur(16px); }
-    .nav-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:54px; padding:5px 2px; border-radius:12px; background:transparent; color:#94a3b8; font-size:11px; font-weight:600; }
-    .nav-button .nav-icon { font-size:19px; line-height:1; }
+    .nav-button { display:flex; align-items:center; justify-content:center; min-height:50px; padding:8px 3px; border-radius:12px; background:transparent; color:#94a3b8; font-size:13px; font-weight:650; letter-spacing:.1px; white-space:nowrap; }
     .nav-button.active { background:#1e293b; color:#f8fafc; }
     .screen .card { margin-top:12px; }
     #history .entry { border-color:#334155; }
@@ -333,10 +332,10 @@
   </section>
 
   <nav class="bottom-nav" aria-label="Nawigacja główna">
-    <button class="nav-button active" type="button" data-screen="start"><span class="nav-icon">⌂</span>Start</button>
-    <button class="nav-button" type="button" data-screen="plan"><span class="nav-icon">◷</span>Plan</button>
-    <button class="nav-button" type="button" data-screen="history"><span class="nav-icon">↺</span>Historia</button>
-    <button class="nav-button" type="button" data-screen="add"><span class="nav-icon">＋</span>Dodaj</button>
+    <button class="nav-button active" type="button" data-screen="start">Start</button>
+    <button class="nav-button" type="button" data-screen="plan">Plan</button>
+    <button class="nav-button" type="button" data-screen="history">Historia</button>
+    <button class="nav-button" type="button" data-screen="add">Dodaj</button>
   </nav>
 
 </main>
@@ -371,7 +370,7 @@
       const entries = await S3DB.getAll();
       if (!entries.length) return;
       const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || b.id-a.id);
-      const latestMileage = sorted.reduce((best, item) => Number(item.mileage) > best ? Number(item.mileage) : best, 0);
+      const latestMileage = Number(sorted[0].mileage);
       document.getElementById("dashboardMileage").textContent = latestMileage.toLocaleString("pl-PL") + " km";
       const last = sorted[0];
       document.getElementById("lastEntrySummary").textContent =
@@ -473,6 +472,7 @@
           if (confirm("Czy na pewno usunąć ten wpis?")) {
             await S3DB.remove(entry.id);
             await loadHistory();
+            await loadDashboard();
           }
         });
 
