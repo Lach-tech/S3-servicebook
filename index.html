@@ -217,6 +217,16 @@
     .upcoming-detail { color:#aab8ca; font-size:13px; line-height:1.55; }
     .upcoming-detail.overdue { color:#fbbf24; font-weight:700; }
     .upcoming-note { margin-top:12px; color:#94a3b8; font-size:12px; line-height:1.45; }
+    :root { --space-xs:6px; --space-sm:10px; --space-md:13px; --space-lg:18px; --space-xl:24px; }
+    .vehicle-subtitle { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    #vehicleVinDisplay { overflow-wrap:anywhere; }
+    #vehicleVinDisplay:not(:empty)::before { content:"·"; margin-right:8px; color:#64748b; }
+    .section-title { margin-bottom:13px; }
+    .section-title + .summary-card { margin-top:0; }
+    .plan-section-title { margin:24px 0 13px !important; }
+    .plan-section-title + .plan-item { margin-top:0 !important; }
+    #screen-settings .summary-card + .summary-card { margin-top:13px; }
+    #screen-settings input { margin-top:0; }
 
   </style>
 </head>
@@ -236,7 +246,7 @@
     <div class="hero-card">
       <div class="eyebrow">AUDI S3 8Y LIMOUSINE</div>
       <h2>Twoje Audi. Pełna historia.</h2>
-      <p class="muted">2.0 TFSI quattro</p>
+      <p class="muted vehicle-subtitle"><span>2.0 TFSI quattro</span><span id="vehicleVinDisplay"></span></p>
       <div class="eyebrow" style="margin-top:24px">OSTATNIA ZAREJESTROWANA CZYNNOŚĆ</div>
       <div class="hero-mileage" id="dashboardMileage">Brak wpisów</div>
       <div class="hero-service-details" id="dashboardServiceDetails"></div>
@@ -358,7 +368,11 @@
     <h2>Ustawienia</h2>
     <section class="summary-card">
       <h3>Dane samochodu</h3>
-      <p class="muted">Prywatne dane pojazdu będą przechowywane lokalnie na tym urządzeniu.</p>
+      <p class="muted">VIN jest zapisywany wyłącznie lokalnie na tym urządzeniu — nie trafia do kodu aplikacji ani repozytorium GitHub.</p>
+      <label for="vehicleVinInput">Numer VIN</label>
+      <input id="vehicleVinInput" type="text" maxlength="17" minlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Wprowadź 17 znaków VIN">
+      <button class="primary" id="saveVehicleVin" type="button">Zapisz VIN</button>
+      <p class="muted" id="vehicleVinStatus" role="status">Brak zapisanego numeru VIN.</p>
     </section>
     <section class="summary-card">
       <h3>Informacje</h3>
@@ -467,6 +481,38 @@
       console.error("Nie udało się odczytać podsumowania:", error);
     }
   }
+
+  async function loadVehicleVin() {
+    try {
+      const setting = await S3DB.getSetting("vehicleVin");
+      const vin = setting && typeof setting.value === "string" ? setting.value : "";
+      document.getElementById("vehicleVinInput").value = vin;
+      document.getElementById("vehicleVinDisplay").textContent = vin ? "VIN: " + vin : "";
+      document.getElementById("vehicleVinStatus").textContent = vin ? "Numer VIN zapisany lokalnie." : "Brak zapisanego numeru VIN.";
+    } catch (error) {
+      document.getElementById("vehicleVinStatus").textContent = "Nie udało się odczytać VIN.";
+    }
+  }
+
+  document.getElementById("saveVehicleVin").addEventListener("click", async () => {
+    const input = document.getElementById("vehicleVinInput");
+    const status = document.getElementById("vehicleVinStatus");
+    const vin = input.value.trim().toUpperCase();
+    if (vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) {
+      status.textContent = "VIN musi mieć dokładnie 17 znaków (bez I, O i Q).";
+      status.style.color = "#fca5a5";
+      return;
+    }
+    try {
+      await S3DB.saveSetting("vehicleVin", vin);
+      document.getElementById("vehicleVinDisplay").textContent = vin ? "VIN: " + vin : "";
+      status.textContent = vin ? "VIN zapisany lokalnie na tym urządzeniu." : "Numer VIN usunięty z ustawień.";
+      status.style.color = "#86efac";
+    } catch (error) {
+      status.textContent = "Nie udało się zapisać VIN.";
+      status.style.color = "#fca5a5";
+    }
+  });
 
   const form = document.getElementById("serviceForm");
   const historyBox = document.getElementById("history");
@@ -619,6 +665,7 @@
   });
 
   setToday();
+  loadVehicleVin();
   loadHistory();
   loadDashboard();
 </script>
