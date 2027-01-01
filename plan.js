@@ -99,6 +99,7 @@
       });
     });
     setStatus("Wczytano lokalnie " + total + " pozycji planu.");
+    window.dispatchEvent(new Event("s3-plan-rendered"));
   }
 
   async function loadPlan() {
