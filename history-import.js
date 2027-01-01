@@ -47,7 +47,7 @@
     if (text.includes("filtr powietr")) return "filtr-powietrza";
     if (text.includes("świece")) return "świece";
     if (text.includes("sprzęgła quattro") || text.includes("haldex")) return "haldex";
-    return text.trim().replace(/\\s+/g, " ");
+    return text.trim().replace(/\s+/g, " ");
   }
 
   function signature(entry) {
@@ -66,7 +66,7 @@
     }
     for (const entry of data.entries) {
       if (!entry || typeof entry.date !== "string" ||
-          !/^\\d{4}-\\d{2}-\\d{2}$/.test(entry.date) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(entry.date) ||
           !Number.isFinite(Number(entry.mileage)) || Number(entry.mileage) < 0 ||
           typeof entry.category !== "string" || !entry.category.trim()) {
         throw new Error("Plik zawiera wpis z nieprawidłową datą, przebiegiem lub kategorią.");
