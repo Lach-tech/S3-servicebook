@@ -412,12 +412,22 @@
       const last = sorted[0];
       if (window.S3ServicePlan) {
         const upcoming = await window.S3ServicePlan.getUpcoming();
-        const next = upcoming[0];
-        document.getElementById("nextServiceSummary").textContent = next
-          ? next.name + " · termin: " + new Date(next.dueDate + "T12:00:00").toLocaleDateString("pl-PL") +
-            (next.dueKm ? " · próg " + next.dueKm.toLocaleString("pl-PL") + " km" : "") +
-            ". Przebieg nie jest automatycznie monitorowany."
-          : "Brak danych do wyznaczenia najbliższego terminu. Uzupełnij historię i plan serwisowy.";
+        const summary = document.getElementById("nextServiceSummary");
+        summary.style.whiteSpace = "pre-line";
+        if (!upcoming.length) {
+          summary.textContent = "Brak danych do wyznaczenia kolejnych terminów. Sprawdź, czy plan i historia są uzupełnione.";
+        } else {
+          summary.textContent = upcoming.slice(0, 4).map((item, index) => {
+            const parts = [];
+            if (item.dueDate) {
+              const overdue = item.dueDate < new Date().toISOString().slice(0, 10);
+              parts.push((overdue ? "PO TERMINIE · " : "Termin · ") +
+                new Date(item.dueDate + "T12:00:00").toLocaleDateString("pl-PL"));
+            }
+            if (item.dueKm) parts.push("próg " + item.dueKm.toLocaleString("pl-PL") + " km");
+            return (index + 1) + ". " + item.name + "\\n" + parts.join(" · ");
+          }).join("\\n\\n") + "\\n\\nPrzebieg nie jest automatycznie monitorowany.";
+        }
       }
       const date = new Date(last.date + "T12:00:00").toLocaleDateString("pl-PL");
       const mileage = Number(last.mileage).toLocaleString("pl-PL") + " km";
