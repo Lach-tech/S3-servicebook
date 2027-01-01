@@ -13,13 +13,22 @@
     }
     .history-import-heading { margin:0; color:#f8fafc; font-size:16px; line-height:1.35; font-weight:650; }
     .history-import-description { margin:-5px 0 2px; color:#94a3b8; font-size:13px; line-height:1.5; }
-    .history-import-button, .history-file-button {
-      display:flex; align-items:center; justify-content:center;
-      width:100%; min-height:46px; margin:0; padding:12px 14px;
-      border:1px solid #475569; border-radius:11px;
-      background:#26364b; color:#f8fafc; text-align:center;
+    .history-import-controls {
+      display:flex; flex-direction:column; align-items:flex-start;
+      gap:12px; width:100%;
     }
-    .history-file-button { background:#0f172a; border-style:dashed; color:#cbd5e1; }
+    .history-import-button {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:auto; max-width:100%; min-height:46px; margin:0; padding:11px 14px;
+      border:0; border-radius:11px;
+      background:#334155; color:#f8fafc; text-align:center;
+    }
+    .history-import-file {
+      display:block; width:100%; max-width:100%; min-width:0;
+      margin:0; padding:12px;
+      border:1px solid #475569; border-radius:11px;
+      background:#0f172a; color:#f8fafc;
+    }
     .history-import-status { margin:0; color:#94a3b8; font-size:13px; line-height:1.5; }
   `;
   document.head.appendChild(style);
@@ -43,7 +52,7 @@
   const input = document.createElement("input");
   input.type = "file";
   input.accept = ".json,application/json";
-  input.hidden = true;
+  input.className = "history-import-file";
   input.setAttribute("aria-label", "Wybierz plik uzupełnienia historii");
 
   const status = document.createElement("p");
@@ -51,7 +60,10 @@
   status.setAttribute("role", "status");
   status.textContent = "Obsługiwany format: plik JSON uzupełnienia historii.";
 
-  tools.append(heading, description, button, input, status);
+  const controls = document.createElement("div");
+  controls.className = "history-import-controls";
+  controls.append(button, input);
+  tools.append(heading, description, controls, status);
   historyBox.parentNode.insertBefore(tools, historyBox);
 
   function setStatus(message, error = false) {
