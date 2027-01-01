@@ -52,7 +52,14 @@
       }
     } catch(e) { console.error("S3 ServiceBook: nie udało się obliczyć terminów",e); }
   }
-  window.S3ServicePlan = { refresh, getUpcoming: async () => (await tracked()).filter(x=>x.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)) };
+  window.S3ServicePlan = { refresh, getUpcoming: async () => (await tracked())
+    .filter(x => x.dueDate || x.dueKm)
+    .sort((a,b) => {
+      if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+      if (a.dueDate) return -1;
+      if (b.dueDate) return 1;
+      return (a.dueKm || Infinity) - (b.dueKm || Infinity);
+    }) };
   window.addEventListener("s3-plan-rendered", refresh);
   window.addEventListener("s3-history-updated", refresh);
   refresh();
