@@ -208,6 +208,8 @@
     .entry strong { font-size: var(--font-base); line-height: 1.35; font-weight: 650; }
     .empty, #message, .delete { font-size: var(--font-sm); line-height: 1.45; }
     .hero-mileage { line-height: 1.15; }
+    .hero-service-details { margin-top:7px; color:#cbd5e1; font-size:13px; line-height:1.5; }
+    #dashboardMileage { font-size:20px; letter-spacing:-.2px; }
 
   </style>
 </head>
@@ -230,6 +232,7 @@
       <p class="muted">2.0 TFSI quattro</p>
       <div class="eyebrow" style="margin-top:24px">OSTATNIA ZAREJESTROWANA CZYNNOŚĆ</div>
       <div class="hero-mileage" id="dashboardMileage">Brak wpisów</div>
+      <div class="hero-service-details" id="dashboardServiceDetails"></div>
     </div>
 
     <h2 class="section-title">Serwis</h2>
@@ -395,13 +398,22 @@
   async function loadDashboard() {
     try {
       const entries = await S3DB.getAll();
-      if (!entries.length) return;
+      const action = document.getElementById("dashboardMileage");
+      const details = document.getElementById("dashboardServiceDetails");
+      if (!entries.length) {
+        action.textContent = "Brak wpisów";
+        details.textContent = "Dodaj lub zaimportuj historię serwisową.";
+        document.getElementById("lastEntrySummary").textContent = "Brak zapisanych wpisów.";
+        return;
+      }
       const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || b.id-a.id);
-      const latestMileage = Number(sorted[0].mileage);
-      document.getElementById("dashboardMileage").textContent = latestMileage.toLocaleString("pl-PL") + " km";
       const last = sorted[0];
+      const date = new Date(last.date + "T12:00:00").toLocaleDateString("pl-PL");
+      const mileage = Number(last.mileage).toLocaleString("pl-PL") + " km";
+      action.textContent = last.category || "Zarejestrowany serwis";
+      details.textContent = date + " · " + mileage;
       document.getElementById("lastEntrySummary").textContent =
-        last.category + " · " + last.date + " · " + Number(last.mileage).toLocaleString("pl-PL") + " km";
+        last.category + " · " + date + " · " + mileage;
     } catch (error) {
       console.error("Nie udało się odczytać podsumowania:", error);
     }
