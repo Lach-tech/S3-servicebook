@@ -1,7 +1,7 @@
 
 /* S3 ServiceBook - Service Worker */
 
-const CACHE_NAME = "s3-servicebook-v7";
+const CACHE_NAME = "s3-servicebook-v8";
 
 const APP_FILES = [
   "./",
@@ -10,6 +10,7 @@ const APP_FILES = [
   "./backup.js",
   "./plan.js",
   "./history-import.js",
+  "./tracking.js",
   "./manifest.json",
   "./icon-512.png.PNG",
   "./apple-touch-icon.png.PNG"
