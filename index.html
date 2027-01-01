@@ -248,19 +248,9 @@
 
   <section id="screen-plan" class="screen">
     <h2>Plan serwisowy</h2>
-    <p class="muted">Harmonogram będzie oparty na dokumentacji Audi oraz osobno zatwierdzonych zaleceniach profilaktycznych.</p>
-    <div class="plan-group">
-      <h3>Wymagania Audi</h3>
-      <p>Fabryczne czynności i interwały dla konkretnego samochodu. Wartości zostaną dodane po weryfikacji dokumentacji.</p>
-    </div>
-    <div class="plan-group">
-      <h3>Profilaktyka</h3>
-      <p>Dodatkowe zalecenia eksploatacyjne, wyraźnie oddzielone od wymagań producenta.</p>
-    </div>
-    <div class="plan-group">
-      <h3>Stan techniczny</h3>
-      <p>Czynności wynikające z kontroli i rzeczywistego stanu podzespołów, bez narzucania sztywnych terminów.</p>
-    </div>
+    <p class="muted">Twój plan jest przechowywany lokalnie na tym urządzeniu. Wymagania Audi i profilaktyka są rozdzielone.</p>
+    <div id="servicePlanTools" class="plan-group"></div>
+    <div id="servicePlanContent"></div>
   </section>
 
   <section id="screen-history" class="screen">
@@ -376,6 +366,7 @@
 </main>
 
 <script src="app.js"></script>
+<script src="plan.js"></script>
 
 <script>
   const screenNames = ["start", "plan", "history", "add", "settings"];
