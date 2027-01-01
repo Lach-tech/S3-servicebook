@@ -370,6 +370,7 @@
 
 <script src="app.js"></script>
 <script src="plan.js"></script>
+<script src="tracking.js"></script>
 <script src="history-import.js"></script>
 
 <script>
@@ -408,6 +409,15 @@
       }
       const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || b.id-a.id);
       const last = sorted[0];
+      if (window.S3ServicePlan) {
+        const upcoming = await window.S3ServicePlan.getUpcoming();
+        const next = upcoming[0];
+        document.getElementById("nextServiceSummary").textContent = next
+          ? next.name + " · termin: " + new Date(next.dueDate + "T12:00:00").toLocaleDateString("pl-PL") +
+            (next.dueKm ? " · próg " + next.dueKm.toLocaleString("pl-PL") + " km" : "") +
+            ". Przebieg nie jest automatycznie monitorowany."
+          : "Brak danych do wyznaczenia najbliższego terminu. Uzupełnij historię i plan serwisowy.";
+      }
       const date = new Date(last.date + "T12:00:00").toLocaleDateString("pl-PL");
       const mileage = Number(last.mileage).toLocaleString("pl-PL") + " km";
       action.textContent = last.category || "Zarejestrowany serwis";
