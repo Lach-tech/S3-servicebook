@@ -1,7 +1,7 @@
 
 /* S3 ServiceBook - Service Worker */
 
-const CACHE_NAME = "s3-servicebook-v15";
+const CACHE_NAME = "s3-servicebook-v16";
 
 const APP_FILES = [
   "./",
